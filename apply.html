@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Apply — CareerOS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --sand: #d4c4a0;
+      --ink: #1a1410;
+      --rust: #c0622a;
+      --warm-gray: #7a6e62;
+      --white: #fefcf8;
+      --radius: 6px;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.7; }
+
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(245,240,232,0.97); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--sand);
+      padding: 0 6%; height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; text-decoration: none; color: var(--ink); }
+    .nav-logo em { color: var(--rust); font-style: italic; }
+
+    .apply-container {
+      max-width: 680px;
+      margin: 80px auto;
+      background: white;
+      padding: 60px 50px;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(26,20,16,0.08);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      margin-bottom: 8px;
+    }
+    .role-name {
+      color: var(--rust);
+      font-weight: 500;
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+    }
+
+    label {
+      display: block;
+      margin: 24px 0 8px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    input, textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid var(--sand);
+      border-radius: var(--radius);
+      font-size: 1rem;
+      background: var(--cream);
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--rust);
+    }
+
+    .file-upload {
+      border: 2px dashed var(--sand);
+      padding: 40px 20px;
+      text-align: center;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px 0;
+    }
+
+    button {
+      margin-top: 40px;
+      width: 100%;
+      background: var(--rust);
+      color: white;
+      padding: 16px;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 1.05rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #d95a2a;
+    }
+
+    .nav-cta { background: var(--ink); color: var(--cream); padding: 10px 26px; border-radius: var(--radius); text-decoration: none; font-weight: 500; }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">Career<em>OS</em></a>
+    <a href="career.html" class="nav-cta">Back to Roles</a>
+  </nav>
+
+  <div class="apply-container">
+    <h1>Apply for this role</h1>
+    <div class="role-name" id="selectedRole">Loading role...</div>
+
+    <form id="applicationForm">
+      <label>Full Name</label>
+      <input type="text" required placeholder="Your full name">
+
+      <label>Email Address</label>
+      <input type="email" required placeholder="you@example.com">
+
+      <label>Mobile Number</label>
+      <input type="tel" required placeholder="+91 98765 43210">
+
+      <label>Resume / CV (PDF preferred)</label>
+      <div class="file-upload" onclick="document.getElementById('resume').click()">
+        <p>Click to upload or drag & drop your resume</p>
+        <input type="file" id="resume" accept=".pdf,.doc,.docx" style="display:none;" required>
+      </div>
+
+      <label>Why do you want to join CareerOS? (Optional)</label>
+      <textarea rows="5" placeholder="Tell us what excites you about this role and our mission..."></textarea>
+
+      <button type="submit">Submit Application</button>
+    </form>
+  </div>
+
+  <script>
+    // Get role from URL parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const role = urlParams.get('role') || "this position";
+
+    document.getElementById('selectedRole').textContent = role;
+
+    // Form submission
+    document.getElementById('applicationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert("✅ Application submitted successfully!\n\nThank you for applying to " + role + " at CareerOS.\n\nOur team will review your application and get back to you within 5-7 working days.");
+      // In real project, here you would send data to backend
+      window.location.href = "career.html";
+    });
+  </script>
+
+</body>
+</html>

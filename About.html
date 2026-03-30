@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — CareerOS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --cream-dark: #ede6d6;
+      --sand: #d4c4a0;
+      --sand-dark: #b8a882;
+      --ink: #1a1410;
+      --ink-light: #3d3228;
+      --rust: #c0622a;
+      --rust-light: #e07848;
+      --warm-gray: #7a6e62;
+      --white: #fefcf8;
+      --radius: 4px;
+      --shadow: 0 4px 24px rgba(26,20,16,0.08);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.7; }
+
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(245,240,232,0.97); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--sand);
+      padding: 0 6%; height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; text-decoration: none; color: var(--ink); letter-spacing: -0.5px; }
+    .nav-logo em { color: var(--rust); font-style: italic; }
+    .nav-links a { margin-left: 36px; text-decoration: none; color: var(--warm-gray); font-weight: 400; font-size: 0.95rem; transition: color 0.3s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+    .nav-cta { background: var(--ink); color: var(--cream); padding: 10px 26px; border-radius: var(--radius); text-decoration: none; font-weight: 500; font-size: 0.9rem; transition: all 0.3s; }
+    .nav-cta:hover { background: var(--rust); }
+
+    /* PAGE HEADER */
+    .page-header {
+      background: var(--ink);
+      padding: 120px 6% 100px;
+      position: relative; overflow: hidden;
+    }
+    .page-header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 50% 80% at 70% 50%, rgba(192,98,42,0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .page-header-inner { max-width: 1260px; margin: 0 auto; position: relative; z-index: 1; }
+    .page-eyebrow {
+      font-size: 0.78rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--sand); font-weight: 500;
+      border-bottom: 1px solid var(--sand-dark); display: inline-block; padding-bottom: 8px;
+      margin-bottom: 28px;
+    }
+    .page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 900; line-height: 1.0;
+      color: var(--cream); letter-spacing: -2px;
+      max-width: 800px;
+    }
+    .page-title em { font-style: italic; color: var(--rust-light); }
+
+    /* SECTION */
+    .section { padding: 110px 6%; }
+    .container { max-width: 1260px; margin: 0 auto; }
+    .section-tag { display: inline-block; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--rust); font-weight: 500; margin-bottom: 20px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; line-height: 1.1; letter-spacing: -1px; margin-bottom: 20px; }
+    .section-title em { font-style: italic; color: var(--rust); }
+
+    /* STORY */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 100px;
+      align-items: start;
+    }
+    .story-sidebar {
+      position: sticky; top: 100px;
+    }
+    .story-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 8rem; font-weight: 900;
+      color: var(--sand); line-height: 1;
+      margin-bottom: -20px;
+    }
+    .story-year-label {
+      font-size: 0.78rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--warm-gray); margin-bottom: 32px;
+    }
+    .story-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-style: italic;
+      color: var(--ink-light); line-height: 1.6;
+      border-left: 3px solid var(--rust);
+      padding-left: 24px;
+    }
+    .story-body p {
+      font-size: 1.1rem; color: var(--ink-light);
+      line-height: 1.9; font-weight: 300;
+      margin-bottom: 28px;
+    }
+    .story-body p strong { font-weight: 500; color: var(--ink); }
+
+    /* MISSION / VALUES / REACH */
+    .pillars-section { background: var(--white); }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid var(--sand);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 60px;
+    }
+    .pillar {
+      padding: 56px 44px;
+      border-right: 1px solid var(--sand);
+      position: relative;
+    }
+    .pillar:last-child { border-right: none; }
+    .pillar-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem; font-weight: 900;
+      color: var(--cream-dark); line-height: 1;
+      position: absolute; top: 32px; right: 32px;
+    }
+    .pillar-icon {
+      font-size: 1.8rem; margin-bottom: 20px;
+    }
+    .pillar h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 700;
+      margin-bottom: 16px; color: var(--ink);
+    }
+    .pillar p { font-size: 0.95rem; color: var(--warm-gray); line-height: 1.7; font-weight: 300; }
+
+    /* TEAM SECTION */
+    .team-section { background: var(--cream); }
+    .team-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: end;
+      margin-bottom: 64px;
+    }
+    .team-values-list { list-style: none; }
+    .team-values-list li {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--sand);
+      display: flex; align-items: center; gap: 16px;
+      font-size: 1rem; color: var(--ink-light);
+    }
+    .team-values-list li::before {
+      content: '→'; color: var(--rust); font-size: 0.9rem;
+    }
+
+    /* OFFICES */
+    .offices-section { background: var(--ink); }
+    .offices-section .section-tag { color: var(--sand); }
+    .offices-section .section-title { color: var(--cream); }
+    .offices-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 60px;
+    }
+    .office-card {
+      background: rgba(245,240,232,0.05);
+      border: 1px solid rgba(245,240,232,0.1);
+      border-radius: 8px;
+      padding: 40px;
+      transition: border-color 0.3s;
+    }
+    .office-card:hover { border-color: var(--rust); }
+    .office-flag { font-size: 2.4rem; margin-bottom: 20px; }
+    .office-city {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 700;
+      color: var(--cream); margin-bottom: 8px;
+    }
+    .office-address { font-size: 0.9rem; color: var(--warm-gray); line-height: 1.6; margin-bottom: 24px; }
+    .office-role-count { font-size: 0.85rem; color: var(--rust-light); font-weight: 500; letter-spacing: 0.5px; }
+
+    /* FOOTER */
+    footer { background: #120e0a; color: var(--cream); padding: 100px 6% 50px; border-top: 1px solid #2a2018; }
+    .footer-top { max-width: 1260px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; padding-bottom: 70px; border-bottom: 1px solid rgba(245,240,232,0.08); }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; margin-bottom: 16px; }
+    .footer-logo em { color: var(--rust-light); font-style: italic; }
+    .footer-tagline { font-size: 0.9rem; color: var(--warm-gray); line-height: 1.7; font-weight: 300; }
+    .footer-col h4 { font-size: 0.78rem; letter-spacing: 3px; text-transform: uppercase; color: var(--sand-dark); margin-bottom: 24px; font-weight: 500; }
+    .footer-col a { color: rgba(245,240,232,0.6); text-decoration: none; display: block; margin-bottom: 12px; font-size: 0.9rem; transition: color 0.3s; }
+    .footer-col a:hover { color: var(--rust-light); }
+    .footer-bottom { max-width: 1260px; margin: 40px auto 0; display: flex; justify-content: space-between; color: rgba(245,240,232,0.3); font-size: 0.85rem; }
+
+    @media (max-width: 1024px) {
+      .story-grid { grid-template-columns: 1fr; }
+      .story-sidebar { position: static; }
+      .team-intro { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .pillars-grid, .offices-grid { grid-template-columns: 1fr; }
+      .pillar { border-right: none; border-bottom: 1px solid var(--sand); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">Career<em>OS</em></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About</a>
+      <a href="career.html">Careers</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <a href="career.html" class="nav-cta">See Open Roles</a>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <section class="page-header">
+    <div class="page-header-inner">
+      <div class="page-eyebrow">Our Story</div>
+      <h1 class="page-title">We're making<br>careers <em>fairer</em><br>for everyone</h1>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="section" style="background: var(--white);">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-sidebar">
+          <div class="story-num">2002</div>
+          <div class="story-year-label">Year Founded</div>
+          <blockquote class="story-quote">
+            "Finding a great job should not depend on who you know."
+          </blockquote>
+        </div>
+        <div class="story-body">
+          <div class="section-tag">The Beginning</div>
+          <h2 class="section-title">A problem worth<br><em>solving</em></h2>
+          <p>CareerOS was founded in 2002 with a clear mission: to fix the broken hiring system. We saw too many talented people being overlooked simply because they lacked connections or elite educational backgrounds.</p>
+          <p>Starting as a small team in Bangalore, we built AI-powered tools that match candidates based on real skills and potential rather than pedigree. Today, we continue to grow while staying true to our original goal.</p>
+          <p>With offices in <strong>Bangalore, Delhi, and Riyadh</strong>, CareerOS is building intelligent career technology that connects job seekers with meaningful opportunities across India and the Middle East.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section class="section pillars-section">
+    <div class="container">
+      <div class="section-tag">What Drives Us</div>
+      <h2 class="section-title">Mission, Values &amp; <em>Reach</em></h2>
+      <div class="pillars-grid">
+        <div class="pillar">
+          <div class="pillar-num">01</div>
+          <div class="pillar-icon">🎯</div>
+          <h3>Our Mission</h3>
+          <p>Make great careers accessible to everyone by removing bias and privilege from the hiring process using intelligent technology.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">02</div>
+          <div class="pillar-icon">⚡</div>
+          <h3>Our Values</h3>
+          <p>Real ownership from day one. Fast execution. Impact-driven decisions. A genuinely inclusive and diverse workplace where talent thrives.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">03</div>
+          <div class="pillar-icon">🌍</div>
+          <h3>Our Reach</h3>
+          <p>3 offices across India and the Middle East. We're actively hiring for Machine Learning Intern (42 vacancies), Web Developer Intern (75 vacancies), and Manager/Team Lead (8 vacancies).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CULTURE -->
+  <section class="section team-section">
+    <div class="container">
+      <div class="team-intro">
+        <div>
+          <div class="section-tag">Our Culture</div>
+          <h2 class="section-title">How we work,<br>day to <em>day</em></h2>
+          <p style="color:var(--warm-gray); font-size:1rem; font-weight:300; margin-top:16px; line-height:1.8;">
+            We move fast, give real responsibility early, and focus on building products that actually help people find better careers.
+          </p>
+        </div>
+        <div>
+          <ul class="team-values-list">
+            <li>You ship on your first week</li>
+            <li>Everyone talks to real users</li>
+            <li>No meaningless meetings</li>
+            <li>Feedback is direct and kind</li>
+            <li>We celebrate failures as learning</li>
+            <li>Career growth is taken seriously</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFICES -->
+  <section class="section offices-section">
+    <div class="container">
+      <div class="section-tag">Where We Work</div>
+      <h2 class="section-title">Our offices</h2>
+      <div class="offices-grid">
+        <div class="office-card">
+          <div class="office-flag">🇸🇦</div>
+          <div class="office-city">Riyadh</div>
+          <div class="office-address">King Abdullah Financial District<br>Tower B, Level 14<br>Riyadh, Saudi Arabia</div>
+          <div class="office-role-count">Manager / Team Lead roles available</div>
+        </div>
+        <div class="office-card">
+          <div class="office-flag">🇮🇳</div>
+          <div class="office-city">Delhi</div>
+          <div class="office-address">Connaught Place, Block A<br>New Delhi — 110 001<br>India</div>
+          <div class="office-role-count">Web Developer Intern &amp; Manager roles</div>
+        </div>
+        <div class="office-card">
+          <div class="office-flag">🇮🇳</div>
+          <div class="office-city">Bangalore</div>
+          <div class="office-address">Koramangala, 5th Block<br>Bengaluru — 560 095<br>India</div>
+          <div class="office-role-count">Machine Learning Intern &amp; Web Developer Intern</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Career<em>OS</em></div>
+        <p class="footer-tagline">Building intelligent career technology that connects talent with opportunity — across the Middle East and India.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Careers</h4>
+        <a href="career.html">Open Roles</a>
+        <a href="career.html">Internships</a>
+      </div>
+      <div class="footer-col">
+        <h4>Offices</h4>
+        <a href="#">Riyadh 🇸🇦</a>
+        <a href="#">Delhi 🇮🇳</a>
+        <a href="#">Bangalore 🇮🇳</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 CareerOS. All rights reserved.</p>
+      <p>Built with purpose in Riyadh · Delhi · Bangalore</p>
+    </div>
+  </footer>
+
+</body>
+</html>
